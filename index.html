@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шпаргалка | Общение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #141824;
+            --bg-card: #1a1f2e;
+            --bg-hover: #242938;
+            --accent: #00d4ff;
+            --accent-dark: #0099cc;
+            --text-primary: #e4e7eb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: #2d3748;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--bg-primary);
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+        }
+
+        .action-btn.primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .action-btn.primary:hover {
+            background: var(--accent-dark);
+        }
+
+        .action-btn.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .action-btn.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            margin: 30px 0;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .nav-tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .nav-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        .nav-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .add-item-btn {
+            margin: 0 0 20px 0;
+            padding: 12px 20px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .add-item-btn:hover {
+            background: #0d9668;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .card-title[contenteditable="true"] {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-hover);
+        }
+
+        .card-badge {
+            padding: 4px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .card-badge[contenteditable="true"] {
+            outline: 2px solid var(--warning);
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .card-content {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .card-description {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+
+        .card-description[contenteditable="true"] {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-hover);
+        }
+
+        .message-box {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 16px;
+            padding-top: 50px;
+            border-radius: 8px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .message-box.editing {
+            border-left-color: var(--warning);
+            background: var(--bg-hover);
+        }
+
+        .message-box p {
+            margin: 8px 0;
+            color: var(--text-primary);
+        }
+
+        .message-box[contenteditable="true"] {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .message-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn.success {
+            background: var(--success);
+        }
+
+        .btn.warning {
+            background: var(--warning);
+        }
+
+        .btn.danger {
+            background: var(--danger);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: var(--bg-hover);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        td[contenteditable="true"] {
+            background: var(--bg-hover);
+            outline: 1px solid var(--accent);
+            cursor: text;
+        }
+
+        tr:hover {
+            background: var(--bg-hover);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+        }
+
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-info {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .alert-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header-actions {
+                width: 100%;
+            }
+
+            .action-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .nav-tabs {
+                margin: 20px 0;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .message-box {
+                padding-top: 60px;
+            }
+
+            .message-actions {
+                flex-direction: column;
+                top: 6px;
+                right: 6px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--success);
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: var(--text-primary);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: toastSlideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toast.hiding {
+            animation: toastSlideOut 0.3s ease;
+        }
+
+        @keyframes toastSlideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">💬</div>
+                    <div class="logo-text">
+                        <h1>Шпаргалка общения</h1>
+                        <p>v3.0 | Полностью редактируемая</p>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск по всем разделам...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" onclick="exportData()">📥 Экспорт</button>
+                    <button class="action-btn" onclick="importData()">📤 Импорт</button>
+                    <button class="action-btn danger" onclick="showResetModal()">🔄 Сброс</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alert alert-info">
+            <span class="alert-icon">✏️</span>
+            <div>
+                <strong>Полное редактирование!</strong> Добавляйте свои фразы и ответы, редактируйте названия и тексты. Кликните на любой текст для редактирования. Все сохраняется автоматически в вашем браузере.
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('speeches')">💬 Фразы</button>
+            <button class="nav-tab" onclick="showTab('responses')">✅ Ответы</button>
+            <button class="nav-tab" onclick="showTab('objections')">🛡️ Возражения</button>
+        </div>
+
+        <div id="speeches" class="content-section active">
+            <button class="add-item-btn" onclick="addSpeech()">➕ Добавить фразу</button>
+            <div id="speechesContainer"></div>
+        </div>
+
+        <div id="responses" class="content-section">
+            <button class="add-item-btn" onclick="addResponse()">➕ Добавить ответ</button>
+            <div id="responsesContainer"></div>
+        </div>
+
+        <div id="objections" class="content-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Возражения и ответы на них</h2>
+                </div>
+                <div class="card-content">
+                    <div class="alert alert-info">
+                        <span class="alert-icon">💡</span>
+                        <div>Кликните на текст в таблице для редактирования. Используйте кнопку "➕ Добавить возражение" для новых строк.</div>
+                    </div>
+
+                    <button class="add-item-btn" onclick="addObjection()">➕ Добавить возражение</button>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 30%;">Возражение</th>
+                                    <th style="width: 55%;">Ответ</th>
+                                    <th style="width: 15%;">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="objectionsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">🔄 Сброс к оригиналу</div>
+            <div class="modal-body">
+                Вы уверены, что хотите сбросить все изменения и вернуться к оригинальным текстам? Это действие нельзя отменить.
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="closeResetModal()">Отмена</button>
+                <button class="btn danger" onclick="resetAllData()">Сбросить всё</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SPEECHES_KEY = 'salesCheatsheetSpeeches';
+        const RESPONSES_KEY = 'salesCheatsheetResponses';
+        const OBJECTIONS_KEY = 'salesCheatsheetObjections';
+
+        const defaultSpeeches = [{"id":1,"title":"\"Не люблю долго общаться, давай встретимся\"","badge":"","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); outline: rgb(0, 212, 255) solid 2px; background: none 0% 0% / auto repeat scroll padding-box border-box rgb(36, 41, 56);\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Я тоже не фанатка переписываться неделями 😅 Но честно — если мы с тобой окажемся на свидании, а общего языка ноль, будет неловко. Для начала давай хотя бы познакомимся голосом, а дальше посмотрим, есть ли у нас вайб?</p>","example":"<p>Ого, сразу к делу? 🔥 Я не против встречи, но ты же понимаешь, что так мы оба экономим время — если на переписке скучно, то зачем кофе пить? Давай тут в общении разберёмся, потом встреча))</p>"},{"id":2,"title":"Как давно ты одна?","badge":"Новички","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Честно? Уже [время] 🗓️ Не потому что никого не было, а потому что не хочу для галочки)) Хочу чтобы было по-настоящему, а не мало ли) Ты как, тоже избирательно подходишь или всем подряд отвечаешь</p>","example":""},{"id":3,"title":"Как давно ты на сайте? ","badge":"Универсал","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Зарегана давно, но активно не сижу 🤷‍♂️ Захожу когда есть настроение познакомиться серьёзно. Если вижу что очередная болтовня «как дела» — выхожу. Ты для меня выглядишь другим, поэтому и написала. Что скажешь? 💬</p>","example":""},{"id":4,"title":"Кто ты по гороскопу ? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>[Знак] 🌟 Если верить описаниям, я [шутливо: упрямая/страстная/логичная]. Но честно — в гороскопы не верю, просто иногда совпадает 😂 Наверное для девушки это удивительно 😅 А ты какой знак? И ты из тех кто по звёздам судит или по делам?</p>","example":""},{"id":5,"title":"Когда у тебя др ? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>[Дата] 🎉 Не буду говорить сколько мне — пусть это будет сюрприз 😎 А когда у тебя? И главное — ты из тех кто любит большими компаниями отмечать или тихо вдвоём? 🥂</p>","example":""},{"id":6,"title":"Почему ты такая красивая и одна ? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Ха, спасибо за комплимент! 😎 Слушай, красота — это спортзал и генетика, а одиночество — это выбор. Я не могу быть с кем попало только потому что «должен быть кто-то рядом». Ты же тоже не с первой встречной идёшь? 👑</p>","example":""},{"id":7,"title":"Почему развелась ? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Честно? Разошлись потому что выросли в разные стороны 🌱 Никто не виноват, просто осознали что разные цели. Я не держусь за прошлое из принципа. Ты как? Умеешь отпускать или тащишь багаж?</p>","example":""},{"id":8,"title":"Для чего ты на сайте ? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Не для игр 🎮 Устала от пустой болтовни. Хочу найти партнёра с которым будем развиваться — и в личном, и в деньгах, и во всём. Ты тоже не для развлечений сюда зашел? 👥</p>","example":""},{"id":9,"title":"Как часто ходишь на свидания? ","badge":"Новый","description":"<h2 class=\"card-title\" style=\"color: rgb(228, 231, 235); background-image: none; background-position: 0% 0%; background-size: auto; background-repeat: repeat; background-attachment: scroll; background-origin: padding-box; background-clip: border-box; outline: rgb(0, 212, 255) solid 2px;\">Возражения при знакомстве (МЦА)</h2>","template":"<p>Зависит от того кто приглашает 🔥 Если человек интересный — иду с удовольствием. Если «привет как дела» — даже отвечать не хочу. Ты же не со всеми соглашаешься встречаться? Только со значимыми? 👑</p>","example":""}];
+
+        const defaultResponses = [{"id":1,"title":"Если ответил «Да» / «Интересно»","badge":"Позитив","text":"<p>Супер! 🔥 Дай свой номер чтобы специалист мог с тобой связаться и подскажи когда он тебя набрать сможет?) 😉</p>"},{"id":2,"title":"Если спросил «Что это?»","badge":"Уточнение","text":"<p>Ну пока что дорогой я бы хотела чтобы ты получил знакомство с этим человеком) было бы круто я думаю) ну и конечно же ты бы мог узнать больше об этой сфере, будет полезно тебе я уверена)</p>"},{"id":3,"title":"Если игнор (через пару часов)","badge":"Follow-up","text":"<p>Тут? Дорогой, не забудь про звонок со специалистом, я понимаю, что ты загружен но я договорилась и не хотелось бы тратить время моего специалиста понапрасну, рассчитываю на тебя🙂&nbsp;</p>"}];
+
+        const defaultObjections = [{"objection":" Я уже общался с девушкой, и она так же мне начала говорить за своего специалиста, поэтому это не моё","answer":"Слушай, обидно, что тебя кто-то подвёл, но представь если бы тебе врач ошибочно поставил диагноз, ты бы перестал ходить к врачам вообще? Или пошёл бы к проверенному? Мой аналитик работает 4 года, я с ним торгую 8 месяцев. Давай я устрою тебе созвон, и ты сравнишь сам?"},{"objection":"Уже предлагали. Ты мне уже 5-я кто это пишет.                ","answer":"Почему не согласился? Сейчас 21 век, все люди развиваются, пока ты не сделаешь первый шаг, ты не сдвинешься с места, тем более такой возможности я никому не предлагала кроме тебя. Ты со мной согласен?"},{"objection":"Я привык работать руками ","answer":"Слушай, я ценю твой труд, но представь: через год ты всё ещё работаешь руками, а кто-то уже работает системой, и к этому все идет. Давай мой аналитик покажет, как это выглядит на практике — без воды, только факты. Ты оценишь, по силам ли твоим рукам нажимать кнопки 😎"},{"objection":"Я слышал за это и у меня есть знакомые которые на этом прогорели ","answer":"Слушай, я верю твоим знакомым они правда могли потерять, но я не верю, что все одинаковые, иначе бы я сама не работала с моим аналитиком. Давай так, он покажет тебе свои закрытые сделки, скрины выплат, и ты сам во всем убедишься, согласне?"},{"objection":"У меня есть моя сфера в которой я зарабатываю деньги, мне не хочется занимать своё время такой ерундой","answer":"Знаешь, я тебя понимаю, что у тебя всё работает)) но вот вопрос,  твоя сфера даёт тебе время на себя, или ты работаешь 24/7? Мой аналитик предлагает не замену, а пассив рядом,  давай он объяснит, как это совмещается с твоей основной работой, согласен?"},{"objection":"Я не хочу давать свой номер ","answer":"Хорошо, давай так, я могу тебе скинуть ссылку на созвон, но честно скажу когда мой аналитик объясняет голосом, всё понятнее в разы. Это как с девушкой переписка одно, а встреча совсем другое, 10 минут, и ты поймёшь, в твою это сторону или нет, что скажешь?"},{"objection":"Почему ты так настаиваешь ? \nМы ещё с тобой не виделись даже !","answer":"Потому что я вижу в тебе потенциал, и мне обидно, когда люди упускают возможности из-за страха или «подумать» 😊 Настаиваю потому, что  мой аналитик реально крутой он за 15 минут покажет тебе, что ты можешь получить, в результате, что скажешь?"},{"objection":"Когда приедешь расскажешь","answer":"Проблема в том, что когда я приеду, я не смогу показать тебе графики в реальном времени и объяснить стратегии так, как он, давай сделаем по уму? 10 минут разговора с ним, потом встреча, где ты уже будешь в теме. Или ты хочешь слушать мои «недообъяснения» часами? 😄"},{"objection":"Я не буду забивать себе голову , на это нужно много времени ","answer":"Главное иметь желание, а время всегда найдется, тем более тебе на разговор с моим аналитиком потребуется минимум 10 минут, он поможет тебе разобраться как ты можешь зарабатывать на активах. Ты готов? "},{"objection":"Не интересно. Мне это не надо. Не хочу. Нет желания.","answer":"Прочитав описание книги можно сделать вывод что она не интересна, но после прочтения самой книги, мнение может измениться. Не зря придумали выражение про книгу и обложку)\nНужно пробовать, развиваться, без этого какой смысл так жить? Просто существование)"},{"objection":"Новое возражение","answer":"Ваш ответ на возражение"}];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSpeeches();
+            loadResponses();
+            loadObjections();
+        });
+
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function loadSpeeches() {
+            const speeches = JSON.parse(localStorage.getItem(SPEECHES_KEY)) || defaultSpeeches;
+            renderSpeeches(speeches);
+        }
+
+        function renderSpeeches(speeches) {
+            const container = document.getElementById('speechesContainer');
+            container.innerHTML = '';
+
+            speeches.forEach(speech => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2 class="card-title" contenteditable="true" onblur="saveSpeechField(${speech.id}, 'title', this.innerText)">${speech.title}</h2>
+                        ${speech.badge ? `<span class="card-badge" contenteditable="true" onblur="saveSpeechField(${speech.id}, 'badge', this.innerText)">${speech.badge}</span>` : ''}
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn danger" onclick="deleteSpeech(${speech.id})">🗑️ Удалить</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-description" contenteditable="true" onblur="saveSpeechField(${speech.id}, 'description', this.innerHTML)">${speech.description}</div>
+                        
+                        ${speech.template ? `
+                            <div class="message-box" id="speech-template-${speech.id}">
+                                <div class="message-actions">
+                                    <button class="btn" onclick="copySpeechText(${speech.id}, 'template')">📋 Копировать</button>
+                                    <button class="btn warning" onclick="toggleSpeechEdit(${speech.id}, 'template')">✏️ Редактировать</button>
+                                </div>
+                                <div id="speech-template-content-${speech.id}" onblur="saveSpeechField(${speech.id}, 'template', this.innerHTML)">${speech.template}</div>
+                            </div>
+                        ` : ''}
+
+                        ${speech.example ? `
+                            <p style="margin-top: 16px;"><strong>Пример:</strong></p>
+                            <div class="message-box" id="speech-example-${speech.id}">
+                                <div class="message-actions">
+                                    <button class="btn" onclick="copySpeechText(${speech.id}, 'example')">📋 Копировать</button>
+                                    <button class="btn warning" onclick="toggleSpeechEdit(${speech.id}, 'example')">✏️ Редактировать</button>
+                                </div>
+                                <div id="speech-example-content-${speech.id}" onblur="saveSpeechField(${speech.id}, 'example', this.innerHTML)">${speech.example}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addSpeech() {
+            const speeches = JSON.parse(localStorage.getItem(SPEECHES_KEY)) || defaultSpeeches;
+            const newId = Math.max(...speeches.map(s => s.id), 0) + 1;
+            speeches.push({
+                id: newId,
+                title: 'Новая фраза',
+                badge: 'Новый',
+                description: '<strong>Когда использовать:</strong> Опишите ситуацию',
+                template: '<p>Текст вашей фразы здесь...</p>',
+                example: ''
+            });
+            localStorage.setItem(SPEECHES_KEY, JSON.stringify(speeches));
+            renderSpeeches(speeches);
+            showToast('➕ Фраза добавлена!');
+        }
+
+        function saveSpeechField(id, field, value) {
+            const speeches = JSON.parse(localStorage.getItem(SPEECHES_KEY)) || defaultSpeeches;
+            const speech = speeches.find(s => s.id === id);
+            if (speech) {
+                speech[field] = value;
+                localStorage.setItem(SPEECHES_KEY, JSON.stringify(speeches));
+                showToast('✅ Сохранено!');
+            }
+        }
+
+        function toggleSpeechEdit(id, type) {
+            const element = document.getElementById(`speech-${type}-content-${id}`);
+            const box = document.getElementById(`speech-${type}-${id}`);
+            const isEditing = element.getAttribute('contenteditable') === 'true';
+
+            if (isEditing) {
+                element.setAttribute('contenteditable', 'false');
+                box.classList.remove('editing');
+                saveSpeechField(id, type, element.innerHTML);
+            } else {
+                element.setAttribute('contenteditable', 'true');
+                box.classList.add('editing');
+                element.focus();
+                showToast('✏️ Режим редактирования');
+            }
+        }
+
+        function copySpeechText(id, type) {
+            const element = document.getElementById(`speech-${type}-content-${id}`);
+            const text = element.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Скопировано!');
+            });
+        }
+
+        function deleteSpeech(id) {
+            if (!confirm('Удалить эту фразу?')) return;
+            let speeches = JSON.parse(localStorage.getItem(SPEECHES_KEY)) || defaultSpeeches;
+            speeches = speeches.filter(s => s.id !== id);
+            localStorage.setItem(SPEECHES_KEY, JSON.stringify(speeches));
+            renderSpeeches(speeches);
+            showToast('🗑️ Фраза удалена!');
+        }
+
+        function loadResponses() {
+            const responses = JSON.parse(localStorage.getItem(RESPONSES_KEY)) || defaultResponses;
+            renderResponses(responses);
+        }
+
+        function renderResponses(responses) {
+            const container = document.getElementById('responsesContainer');
+            container.innerHTML = '';
+
+            responses.forEach(response => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h2 class="card-title" contenteditable="true" onblur="saveResponseField(${response.id}, 'title', this.innerText)">${response.title}</h2>
+                        <span class="card-badge" contenteditable="true" onblur="saveResponseField(${response.id}, 'badge', this.innerText)">${response.badge}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn danger" onclick="deleteResponse(${response.id})">🗑️ Удалить</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="message-box" id="response-${response.id}">
+                            <div class="message-actions">
+                                <button class="btn" onclick="copyResponseText(${response.id})">📋 Копировать</button>
+                                <button class="btn warning" onclick="toggleResponseEdit(${response.id})">✏️ Редактировать</button>
+                            </div>
+                            <div id="response-content-${response.id}" onblur="saveResponseField(${response.id}, 'text', this.innerHTML)">${response.text}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addResponse() {
+            const responses = JSON.parse(localStorage.getItem(RESPONSES_KEY)) || defaultResponses;
+            const newId = Math.max(...responses.map(r => r.id), 0) + 1;
+            responses.push({
+                id: newId,
+                title: 'Новый ответ',
+                badge: 'Новый',
+                text: '<p>Текст вашего ответа здесь...</p>'
+            });
+            localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
+            renderResponses(responses);
+            showToast('➕ Ответ добавлен!');
+        }
+
+        function saveResponseField(id, field, value) {
+            const responses = JSON.parse(localStorage.getItem(RESPONSES_KEY)) || defaultResponses;
+            const response = responses.find(r => r.id === id);
+            if (response) {
+                response[field] = value;
+                localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
+                showToast('✅ Сохранено!');
+            }
+        }
+
+        function toggleResponseEdit(id) {
+            const element = document.getElementById(`response-content-${id}`);
+            const box = document.getElementById(`response-${id}`);
+            const isEditing = element.getAttribute('contenteditable') === 'true';
+
+            if (isEditing) {
+                element.setAttribute('contenteditable', 'false');
+                box.classList.remove('editing');
+                saveResponseField(id, 'text', element.innerHTML);
+            } else {
+                element.setAttribute('contenteditable', 'true');
+                box.classList.add('editing');
+                element.focus();
+                showToast('✏️ Режим редактирования');
+            }
+        }
+
+        function copyResponseText(id) {
+            const element = document.getElementById(`response-content-${id}`);
+            const text = element.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Скопировано!');
+            });
+        }
+
+        function deleteResponse(id) {
+            if (!confirm('Удалить этот ответ?')) return;
+            let responses = JSON.parse(localStorage.getItem(RESPONSES_KEY)) || defaultResponses;
+            responses = responses.filter(r => r.id !== id);
+            localStorage.setItem(RESPONSES_KEY, JSON.stringify(responses));
+            renderResponses(responses);
+            showToast('🗑️ Ответ удален!');
+        }
+
+        function loadObjections() {
+            const objections = JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections;
+            renderObjections(objections);
+        }
+
+        function renderObjections(objections) {
+            const tbody = document.getElementById('objectionsTableBody');
+            tbody.innerHTML = '';
+
+            objections.forEach((obj, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td contenteditable="true" onblur="saveObjection(${index}, 'objection', this.innerText)">${obj.objection}</td>
+                    <td contenteditable="true" onblur="saveObjection(${index}, 'answer', this.innerText)">${obj.answer}</td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn" onclick="copyObjectionAnswer(${index})">📋</button>
+                            <button class="btn danger" onclick="deleteObjection(${index})">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function saveObjection(index, field, value) {
+            const objections = JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections;
+            objections[index][field] = value;
+            localStorage.setItem(OBJECTIONS_KEY, JSON.stringify(objections));
+            showToast('✅ Возражение сохранено!');
+        }
+
+        function addObjection() {
+            const objections = JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections;
+            objections.push({ 
+                objection: 'Новое возражение', 
+                answer: 'Ваш ответ на возражение' 
+            });
+            localStorage.setItem(OBJECTIONS_KEY, JSON.stringify(objections));
+            renderObjections(objections);
+            showToast('➕ Возражение добавлено!');
+        }
+
+        function deleteObjection(index) {
+            if (!confirm('Удалить это возражение?')) return;
+            const objections = JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections;
+            objections.splice(index, 1);
+            localStorage.setItem(OBJECTIONS_KEY, JSON.stringify(objections));
+            renderObjections(objections);
+            showToast('🗑️ Возражение удалено!');
+        }
+
+        function copyObjectionAnswer(index) {
+            const objections = JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections;
+            const text = objections[index].answer;
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Ответ скопирован!');
+            });
+        }
+
+        function exportData() {
+            const allData = {
+                speeches: JSON.parse(localStorage.getItem(SPEECHES_KEY)) || defaultSpeeches,
+                responses: JSON.parse(localStorage.getItem(RESPONSES_KEY)) || defaultResponses,
+                objections: JSON.parse(localStorage.getItem(OBJECTIONS_KEY)) || defaultObjections
+            };
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'sales-cheatsheet-backup.json';
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            showToast('📥 Данные экспортированы!');
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (data.speeches) localStorage.setItem(SPEECHES_KEY, JSON.stringify(data.speeches));
+                        if (data.responses) localStorage.setItem(RESPONSES_KEY, JSON.stringify(data.responses));
+                        if (data.objections) localStorage.setItem(OBJECTIONS_KEY, JSON.stringify(data.objections));
+                        location.reload();
+                    } catch (err) {
+                        showToast('❌ Ошибка импорта', 'danger');
+                        console.error('Import error:', err);
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        function showResetModal() {
+            document.getElementById('resetModal').classList.add('active');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.remove('active');
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(SPEECHES_KEY);
+            localStorage.removeItem(RESPONSES_KEY);
+            localStorage.removeItem(OBJECTIONS_KEY);
+            location.reload();
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span style="font-size: 20px;">${type === 'success' ? '✓' : '✗'}</span> ${message}`;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+            });
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+            if (e.key === 'Escape') closeResetModal();
+        });
+    </script>
+</body>
+</html>
